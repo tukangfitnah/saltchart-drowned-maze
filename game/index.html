@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saltchart — The Drowned Maze</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header id="topbar">
+    <div id="brand">🧭 SALTCHART <span>The Drowned Maze</span></div>
+    <div class="hud-stat" id="hud-depth">🌊 Depth 1/5</div>
+    <div class="hud-stat" id="hud-goal">🎯 Find the brass key, then the EXIT</div>
+    <div class="hud-stat" id="hud-timer">⏱ 00:00</div>
+    <div class="hud-stat" id="hud-steps">👣 0 steps</div>
+    <div class="hud-stat" id="hud-score">⭐ Score 0</div>
+    <div class="hud-stat" id="hud-pearls">🦪 0 pearls</div>
+    <div class="hud-stat" id="hud-hearts">❤️❤️❤️</div>
+  </header>
+
+  <section id="stage">
+    <div id="board-wrap">
+      <canvas id="board" width="920" height="640"></canvas>
+      <div id="overlay"></div>
+    </div>
+
+    <aside id="side">
+      <div class="panel" id="oil-panel">
+        <div class="panel-title">🔥 Lamp oil <span id="oil-value">100%</span></div>
+        <div id="oil-bar"><div id="oil-fill"></div></div>
+        <div class="panel-note" id="lamp-note">Lamp BRIGHT — eels can smell the light (F to dim)</div>
+      </div>
+
+      <div class="panel" id="map-panel">
+        <div class="panel-title">🗺 Your chart <span id="chart-value">0% charted</span></div>
+        <canvas id="minimap" width="248" height="142"></canvas>
+        <div class="panel-note">The chart inks in as you swim. ★ exit · 🔑 key · 🐚 shrine</div>
+      </div>
+
+      <div class="panel" id="shop-panel">
+        <div class="panel-title">🐚 Tide Shrine <span id="shop-state">swim to the shrine</span></div>
+        <button class="shop-btn" id="buy-oil" type="button">🔥 Refill lamp oil — 6 🦪 <kbd>1</kbd></button>
+        <button class="shop-btn" id="buy-lens" type="button">🔍 Bright Lens upgrade — 12 🦪 <kbd>2</kbd></button>
+        <button class="shop-btn" id="buy-soles" type="button">👟 Quiet Soles upgrade — 10 🦪 <kbd>3</kbd></button>
+        <button class="shop-btn" id="buy-heart" type="button">❤️ Mend a heart — 14 🦪 <kbd>4</kbd></button>
+        <div class="panel-note">Pearls are the faucet, oil is the sink: every dive burns oil, every refill costs pearls.</div>
+      </div>
+
+      <div class="panel" id="guardian-panel">
+        <div class="panel-title">⚔ Guardians &amp; counters</div>
+        <div class="guardian-row"><b class="g-eel">🟢 Gloom Eel</b> hunts lamplight — dim <kbd>F</kbd></div>
+        <div class="guardian-row"><b class="g-crab">🦀 Chime Crab</b> freezes at conch — <kbd>Space</kbd></div>
+        <div class="guardian-row"><b class="g-stalker">🟣 Mirror Stalker</b> moves only when you move</div>
+        <div class="panel-note" id="conch-note">🐚 Conch ready (Space)</div>
+        <div class="guardian-row">🎮 <kbd>WASD</kbd>/<kbd>←↑↓→</kbd> swim · click charted cell to pathfind · <kbd>P</kbd> pause · <kbd>H</kbd> help · <kbd>M</kbd> mute · <kbd>R</kbd> restart</div>
+      </div>
+    </aside>
+  </section>
+
+  <footer id="message-bar">Chart five drowned depths. Grab the brass key, reach the glowing EXIT, and mind your oil.</footer>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
